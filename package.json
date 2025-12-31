@@ -1,0 +1,13 @@
+{
+  "name": "mbti-matching-system",
+  "version": "1.0.0",
+  "description": "MBTI性格分析与交友匹配系统",
+  "main": "index.html",
+  "scripts": {
+    "start": "echo 'Open index.html in your browser'",
+    "dev": "npx serve ."
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0"
+  }
+}

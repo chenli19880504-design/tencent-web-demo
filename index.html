@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI 性格分析与交友匹配</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎭 MBTI 性格分析</h1>
+            <p class="subtitle">发现真实的自己，找到契合的朋友</p>
+        </header>
+
+        <div id="welcome-screen" class="screen active">
+            <div class="welcome-content">
+                <div class="welcome-icon">✨</div>
+                <h2>欢迎来到性格分析之旅</h2>
+                <p>通过15道精心设计的问题，我们将分析您的MBTI性格类型，并为您匹配性格相投的朋友。</p>
+                <ul class="features">
+                    <li>📊 专业的MBTI性格测试</li>
+                    <li>💝 智能性格匹配系统</li>
+                    <li>👥 专属交友推荐</li>
+                </ul>
+                <button class="btn primary" onclick="startQuiz()">开始测试</button>
+            </div>
+        </div>
+
+        <div id="quiz-screen" class="screen">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <span class="progress-text" id="progress-text">1 / 16</span>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-number" id="question-number">问题 1</div>
+                <h3 class="question-text" id="question-text"></h3>
+                
+                <div class="options-container" id="options-container">
+                    <button class="option-btn" data-value="A"></button>
+                    <button class="option-btn" data-value="B"></button>
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <button class="btn secondary" id="prev-btn" onclick="prevQuestion()" disabled>上一题</button>
+                <button class="btn primary" id="next-btn" onclick="nextQuestion()" disabled>下一题</button>
+            </div>
+        </div>
+
+        <div id="result-screen" class="screen">
+            <div class="result-content">
+                <div class="result-header">
+                    <div class="mbti-type" id="mbti-type"></div>
+                    <h2 class="mbti-title" id="mbti-title"></h2>
+                </div>
+
+                <div class="mbti-description" id="mbti-description"></div>
+
+                <div class="personality-traits">
+                    <h3>性格维度分析</h3>
+                    <div class="trait-bars">
+                        <div class="trait-item">
+                            <span class="trait-label">E (外向)</span>
+                            <div class="trait-bar">
+                                <div class="trait-fill" id="ei-bar"></div>
+                            </div>
+                            <span class="trait-label">I (内向)</span>
+                        </div>
+                        <div class="trait-item">
+                            <span class="trait-label">S (实感)</span>
+                            <div class="trait-bar">
+                                <div class="trait-fill" id="sn-bar"></div>
+                            </div>
+                            <span class="trait-label">N (直觉)</span>
+                        </div>
+                        <div class="trait-item">
+                            <span class="trait-label">T (理智)</span>
+                            <div class="trait-bar">
+                                <div class="trait-fill" id="tf-bar"></div>
+                            </div>
+                            <span class="trait-label">F (情感)</span>
+                        </div>
+                        <div class="trait-item">
+                            <span class="trait-label">J (判断)</span>
+                            <div class="trait-bar">
+                                <div class="trait-fill" id="jp-bar"></div>
+                            </div>
+                            <span class="trait-label">P (感知)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-info-section">
+                    <h3>填写联系信息</h3>
+                    <div class="form-group">
+                        <label>您的性别</label>
+                        <select id="user-gender" required>
+                            <option value="">请选择</option>
+                            <option value="male">男</option>
+                            <option value="female">女</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>希望匹配的朋友</label>
+                        <select id="match-gender" required>
+                            <option value="">请选择</option>
+                            <option value="same">同性</option>
+                            <option value="opposite">异性</option>
+                            <option value="any">都可以</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>联系方式 (QQ或钉钉)</label>
+                        <input type="text" id="user-contact" placeholder="请输入您的QQ号或钉钉号" required>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button class="btn primary" onclick="submitMatch()">提交交友信息</button>
+                    <button class="btn secondary" onclick="resetQuiz()">重新测试</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="success-screen" class="screen">
+            <div class="success-content">
+                <div class="success-icon">✅</div>
+                <h2>提交成功！</h2>
+                <p>系统将根据您的MBTI性格类型，为您匹配合适的朋友。</p>
+                <p class="notice">性格契合的朋友会通过您提供的联系方式主动添加您。</p>
+                <div class="mbti-result-badge">
+                    您的性格类型：<span id="final-mbti"></span>
+                </div>
+                <button class="btn primary" onclick="resetQuiz()">完成</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="questions.js"></script>
+    <script src="mbti-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

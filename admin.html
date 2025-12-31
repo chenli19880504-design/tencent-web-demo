@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理系统 - MBTI 交友匹配</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>🎭 MBTI管理</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active">
+                        <a href="#" onclick="showSection('dashboard')">
+                            <span>📊</span> 数据概览
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showSection('users')">
+                            <span>👥</span> 用户列表
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showSection('matches')">
+                            <span>💝</span> 匹配推荐
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showSection('stats')">
+                            <span>📈</span> 统计分析
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="back-link">
+                <a href="index.html">← 返回测试页面</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="page-title">数据概览</h1>
+                <div class="user-info">
+                    <span>管理员</span>
+                </div>
+            </header>
+
+            <!-- 数据概览 -->
+            <section id="dashboard" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <h3 id="total-users">0</h3>
+                            <p>总用户数</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👨</div>
+                        <div class="stat-info">
+                            <h3 id="male-users">0</h3>
+                            <p>男性用户</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👩</div>
+                        <div class="stat-info">
+                            <h3 id="female-users">0</h3>
+                            <p>女性用户</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-info">
+                            <h3 id="today-users">0</h3>
+                            <p>今日新增</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>MBTI 类型分布</h3>
+                        <div class="mbti-distribution" id="mbti-distribution">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>性别分布</h3>
+                        <div class="gender-distribution" id="gender-distribution">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-users">
+                    <h3>最近注册用户</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>MBTI</th>
+                                <th>性别</th>
+                                <th>联系方式</th>
+                                <th>IP地址</th>
+                                <th>注册时间</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-users-table">
+                            <!-- 动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 用户列表 -->
+            <section id="users" class="section">
+                <div class="toolbar">
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="搜索用户..." onkeyup="filterUsers()">
+                    </div>
+                    <div class="filter-group">
+                        <select id="filter-gender" onchange="filterUsers()">
+                            <option value="">全部性别</option>
+                            <option value="male">男</option>
+                            <option value="female">女</option>
+                        </select>
+                        <select id="filter-mbti" onchange="filterUsers()">
+                            <option value="">全部类型</option>
+                            <!-- 动态生成 -->
+                        </select>
+                    </div>
+                    <button class="btn danger" onclick="clearAllData()">清空所有数据</button>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>MBTI</th>
+                            <th>性别</th>
+                            <th>联系方式</th>
+                            <th>IP地址</th>
+                            <th>注册时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table">
+                        <!-- 动态生成 -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 匹配推荐 -->
+            <section id="matches" class="section">
+                <div class="match-tool">
+                    <h3>智能匹配</h3>
+                    <div class="match-form">
+                        <select id="match-user-select">
+                            <option value="">选择用户</option>
+                            <!-- 动态生成 -->
+                        </select>
+                        <button class="btn primary" onclick="findMatches()">查找匹配</button>
+                    </div>
+                </div>
+
+                <div class="match-results" id="match-results">
+                    <p class="placeholder">请选择用户并点击"查找匹配"按钮</p>
+                </div>
+            </section>
+
+            <!-- 统计分析 -->
+            <section id="stats" class="section">
+                <div class="stats-detail">
+                    <div class="stat-detail-card">
+                        <h3>性格维度统计</h3>
+                        <div class="dimension-stats">
+                            <div class="dimension-row">
+                                <span>E (外向)</span>
+                                <div class="dimension-bar">
+                                    <div class="bar-fill" id="stat-e-bar"></div>
+                                </div>
+                                <span id="stat-e-count">0</span>
+                            </div>
+                            <div class="dimension-row">
+                                <span>I (内向)</span>
+                                <div class="dimension-bar">
+                                    <div class="bar-fill" id="stat-i-bar"></div>
+                                </div>
+                                <span id="stat-i-count">0</span>
+                            </div>
+                            <div class="dimension-row">
+                                <span>S (实感)</span>
+                                <div class="dimension-bar">
+                                    <div class="bar-fill" id="stat-s-bar"></div>
+                                </div>
+                                <span id="stat-s-count">0</span>
+                            </div>
+                            <div class="dimension-row">
+                                <span>N (直觉)</span>
+                                <div class="dimension-bar">
+                                    <div class="bar-fill" id="stat-n-bar"></div>
+                                </div>
+                                <span id="stat-n-count">0</span>
+                            </div>
+                            <div class="dimension-row">
+                                <span>T (理智)</span>
+                                <div class="dimension-bar">
+                                    <div class="bar-fill" id="stat-t-bar"></div>
+                                </div>
+                                <span id="stat-t-count">0</span>
+                            </div>
+                            <div class="dimension-row">
+                                <span>F (情感)</span>
+                                <div class="dimension-bar">
+                                    <div class="bar-fill" id="stat-f-bar"></div>
+                                </div>
+                                <span id="stat-f-count">0</span>
+                            </div>
+                            <div class="dimension-row">
+                                <span>J (判断)</span>
+                                <div class="dimension-bar">
+                                    <div class="bar-fill" id="stat-j-bar"></div>
+                                </div>
+                                <span id="stat-j-count">0</span>
+                            </div>
+                            <div class="dimension-row">
+                                <span>P (感知)</span>
+                                <div class="dimension-bar">
+                                    <div class="bar-fill" id="stat-p-bar"></div>
+                                </div>
+                                <span id="stat-p-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-detail-card">
+                        <h3>交友偏好统计</h3>
+                        <div class="preference-stats" id="preference-stats">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
